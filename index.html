@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Flintrops Haus &amp; Grund Service Company – Testversion</title>
   <meta name="description" content="Flintrops Haus &amp; Grund Service Company – Renovierung, Malerarbeiten, Böden und mehr.">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -31,7 +31,7 @@
       <div class="inhalt">
         <p class="vorzeile">Rund ums Haus – alles aus einer Hand</p>
         <h1>Ihr Zuhause wie neu –<br>sauber, pünktlich, zum fairen Preis.</h1>
-        <p class="unterzeile">Flintrops Haus &amp; Grund Service Company übernimmt Malerarbeiten, Elektro-Kleinarbeiten, Umzüge, Möbelmontage, Entrümpelung, Garten- und Pflasterarbeiten. Sie bekommen ein klares Angebot und einen festen Ansprechpartner.</p>
+        <p class="unterzeile">Flintrops Haus &amp; Grund Service Company übernimmt Malerarbeiten, Elektroarbeiten, Umzüge, Möbelmontage, Entrümpelung, Garten- und Pflasterarbeiten. Sie bekommen ein klares Angebot und einen festen Ansprechpartner.</p>
         <div class="knopf-reihe">
           <a href="#kontakt" class="knopf">Kostenloses Angebot</a>
           <a href="#leistungen" class="knopf knopf-hell">Leistungen ansehen</a>
@@ -44,10 +44,10 @@
         <div class="video-text">
           <p class="vorzeile">Flintrops Haus &amp; Grund Service Company</p>
           <h2>Wir stellen uns vor</h2>
-          <p class="abschnitt-text">In 40 Sekunden sehen Sie, wobei wir Ihnen rund ums Haus helfen. Ton an, um mehr zu hören. 🔊</p>
+          <p class="abschnitt-text">In 45 Sekunden sehen Sie, wobei wir Ihnen rund ums Haus helfen. Ton an, um mehr zu hören. 🔊</p>
           <a href="#kontakt" class="knopf">Jetzt anfragen</a>
         </div>
-        <video class="werbevideo" src="werbevideo.mp4?v=2" poster="video-vorschau.jpg?v=2" autoplay muted loop playsinline controls preload="metadata"></video>
+        <video class="werbevideo" src="werbevideo.mp4?v=3" poster="video-vorschau.jpg?v=3" autoplay muted loop playsinline controls preload="metadata"></video>
       </div>
     </section>
 
@@ -57,7 +57,7 @@
         <p class="abschnitt-text">Vom Streichen bis zum Umzug – vieles aus einer Hand.</p>
         <div class="karten">
           <article class="karte"><div class="symbol">🎨</div><h3>Malerarbeiten</h3><p>Wände und Decken streichen, spachteln und ausbessern – sauber abgeklebt und ordentlich hinterlassen.</p></article>
-          <article class="karte"><div class="symbol">💡</div><h3>Elektro-Kleinarbeiten</h3><p>Lampen aufhängen, Herd und Steckdosen anschließen.</p></article>
+          <article class="karte"><div class="symbol">💡</div><h3>Elektroarbeiten</h3><p>Lampen aufhängen, Herd und Steckdosen anschließen.</p></article>
           <article class="karte"><div class="symbol">📦</div><h3>Umzüge &amp; Möbelmontage</h3><p>Tragen, transportieren, Möbel ab- und wieder aufbauen – damit im neuen Zuhause alles steht.</p></article>
           <article class="karte"><div class="symbol">🗑️</div><h3>Entrümpeln &amp; Abbruch</h3><p>Keller, Dachboden oder ganze Wohnungen leer räumen; alte Einbauten und Wände entfernen.</p></article>
           <article class="karte"><div class="symbol">🌿</div><h3>Garten &amp; Pflaster</h3><p>Gartenarbeit, Hecke und Rasen, Wege und Flächen pflastern.</p></article>
@@ -107,6 +107,13 @@
   </footer>
 
   <script src="chat.js?v=3"></script>
+  <script>
+    // Karten und Überschriften beim Scrollen sanft einblenden
+    const els = document.querySelectorAll(".karte, .schritte li, h2, .werbevideo");
+    els.forEach(e => e.classList.add("einblenden"));
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("sichtbar"); io.unobserve(e.target); } }), { threshold: .12 });
+    els.forEach(e => io.observe(e));
+  </script>
   <script>document.getElementById("jahr").textContent = new Date().getFullYear();</script>
 </body>
 </html>
